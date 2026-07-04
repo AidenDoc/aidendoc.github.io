@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saltline Mobile Detailing — Virginia Beach</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14232E;
+    --paper:#FAFBFC;
+    --steel:#5B6873;
+    --accent:#FF6B2C;
+    --accent-dark:#E5561B;
+    --aqua:#CFE9EC;
+    --line:#E3E8EB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Barlow',sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .display{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 72;font-weight:850;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* NAV */
+  nav{position:sticky;top:0;background:rgba(250,251,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .logo{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 68;font-weight:900;text-transform:uppercase;font-size:1.25rem;letter-spacing:.01em}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:22px;align-items:center;font-weight:600;font-size:.92rem}
+  .nav-links a{text-decoration:none;color:var(--steel)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;transition:background .15s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.small{padding:9px 16px;font-size:.9rem}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  /* HERO */
+  header{padding:56px 0 64px;background:linear-gradient(180deg,#FFFFFF 0%,var(--paper) 70%)}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-block;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:clamp(2.4rem,5.4vw,3.9rem)}
+  .hero p.lede{margin:18px 0 26px;font-size:1.12rem;color:var(--steel);max-width:42ch}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:14px;font-size:.88rem;color:var(--steel)}
+
+  /* BEFORE/AFTER */
+  .ba{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(20,35,46,.16);touch-action:none;user-select:none;background:#8E9AA1}
+  .ba svg{display:block;width:100%;height:auto}
+  .ba .after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:ew-resize}
+  .ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:800;color:var(--ink);font-size:.95rem;cursor:ew-resize}
+  .ba .tag{position:absolute;top:12px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;padding:5px 10px;border-radius:6px;pointer-events:none}
+  .ba .tag.before{left:12px;background:rgba(20,35,46,.78);color:#fff}
+  .ba .tag.after{right:12px;background:var(--accent);color:#fff}
+  .ba-caption{text-align:center;font-size:.85rem;color:var(--steel);margin-top:10px}
+
+  /* TRUST BAR */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .trust-inner{display:flex;justify-content:space-between;gap:18px;padding:18px 20px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+  .trust-item{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+  .trust-item svg{flex:none}
+
+  /* SECTIONS */
+  section{padding:72px 0}
+  .sec-head{max-width:56ch;margin-bottom:40px}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+  .sec-head p{margin-top:12px;color:var(--steel);font-size:1.05rem}
+
+  /* SERVICES */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+  .card.featured{border:2px solid var(--accent);position:relative}
+  .card.featured::before{content:"Most booked";position:absolute;top:-12px;left:22px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+  .card h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 74;font-weight:800;text-transform:uppercase;font-size:1.15rem}
+  .price{font-family:'Archivo',sans-serif;font-weight:850;font-size:2rem;margin:10px 0 4px}
+  .price small{font-size:.9rem;font-weight:600;color:var(--steel)}
+  .card ul{list-style:none;margin:16px 0 22px;flex:1}
+  .card li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem;display:flex;gap:9px;align-items:baseline}
+  .card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;position:relative;top:-1px}
+  .addons{margin-top:26px;background:var(--aqua);border-radius:14px;padding:22px 26px;display:flex;gap:10px 34px;flex-wrap:wrap;align-items:center}
+  .addons strong{font-family:'Archivo',sans-serif;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em;margin-right:6px}
+  .addons span{font-size:.95rem;font-weight:500}
+
+  /* SALT SECTION */
+  .salt{background:var(--ink);color:#fff}
+  .salt .sec-head p{color:#B9C4CC}
+  .salt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .salt-card{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px}
+  .salt-card h3{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:1rem;color:var(--accent);margin-bottom:10px;letter-spacing:.03em}
+  .salt-card p{color:#C7D1D8;font-size:.96rem}
+
+  /* REVIEWS */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .stars{color:var(--accent);letter-spacing:2px;font-size:1rem;margin-bottom:10px}
+  .review p{font-size:.97rem}
+  .review footer{margin-top:14px;font-weight:600;font-size:.88rem;color:var(--steel)}
+
+  /* AREA + CTA */
+  .cta{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;border-radius:18px;padding:52px 44px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+  .cta h2{color:#fff}
+  .cta p{margin-top:12px;color:#FFE3D4;font-size:1.05rem}
+  .cta .btn{background:#fff;color:var(--accent-dark)}
+  .cta .btn:hover{background:var(--ink);color:#fff}
+  .cta-box{background:rgba(255,255,255,.14);border-radius:14px;padding:24px;font-size:.98rem}
+  .cta-box strong{display:block;font-family:'Archivo',sans-serif;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;margin-bottom:8px}
+
+  footer.site{border-top:1px solid var(--line);padding:30px 0;color:var(--steel);font-size:.9rem}
+  .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:0 20px}
+
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .cards,.salt-grid,.reviews{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr;padding:36px 26px}
+    .nav-links a.hide-m{display:none}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Salt<span>line</span></div>
+    <div class="nav-links">
+      <a href="#services" class="hide-m">Services</a>
+      <a href="#why" class="hide-m">Why us</a>
+      <a href="#reviews" class="hide-m">Reviews</a>
+      <a href="#book" class="btn small">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Mobile detailing · Virginia Beach</span>
+      <h1 class="display">Salt air eats your paint. We fight back.</h1>
+      <p class="lede">Full-service detailing and pressure washing that comes to your driveway. Trucks, daily drivers, boats on trailers — cleaned, protected, and sealed against the coast.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#book">Text for a quote</a>
+        <a class="btn ghost" href="#services">See pricing</a>
+      </div>
+      <p class="hero-note">Serving Virginia Beach, Chesapeake &amp; Norfolk · Most quotes answered within the hour</p>
+    </div>
+
+    <div>
+      <div class="ba" id="ba" aria-label="Before and after comparison slider. Drag to compare.">
+        <!-- BEFORE layer -->
+        <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Truck before detailing">
+          <defs>
+            <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#AEB7BB"/><stop offset="1" stop-color="#9AA4A9"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#skyB)"/>
+          <rect y="330" width="640" height="90" fill="#7E8A90"/>
+          <!-- truck body: dull, dirty -->
+          <g>
+            <rect x="90" y="180" width="460" height="110" rx="14" fill="#5E6B72"/>
+            <path d="M150 180 L200 110 L400 110 L440 180 Z" fill="#57646B"/>
+            <rect x="215" y="122" width="80" height="58" rx="6" fill="#8E9AA0"/>
+            <rect x="310" y="122" width="75" height="58" rx="6" fill="#8E9AA0"/>
+            <rect x="90" y="255" width="460" height="35" fill="#4A565D"/>
+            <!-- dirt streaks -->
+            <path d="M110 290 q30 -40 12 -80" stroke="#3E4A50" stroke-width="9" fill="none" opacity=".55"/>
+            <path d="M480 290 q28 -38 10 -76" stroke="#3E4A50" stroke-width="9" fill="none" opacity=".55"/>
+            <g fill="#3B474D" opacity=".6">
+              <circle cx="160" cy="230" r="4"/><circle cx="185" cy="255" r="3"/><circle cx="240" cy="240" r="5"/>
+              <circle cx="330" cy="250" r="4"/><circle cx="395" cy="235" r="3"/><circle cx="455" cy="252" r="5"/>
+              <circle cx="510" cy="230" r="3"/><circle cx="280" cy="268" r="4"/><circle cx="430" cy="270" r="4"/>
+            </g>
+            <!-- wheels -->
+            <circle cx="185" cy="300" r="44" fill="#2A343A"/><circle cx="185" cy="300" r="20" fill="#6C787E"/>
+            <circle cx="455" cy="300" r="44" fill="#2A343A"/><circle cx="455" cy="300" r="20" fill="#6C787E"/>
+          </g>
+        </svg>
+
+        <!-- AFTER layer -->
+        <div class="after-layer" id="afterLayer">
+          <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Truck after detailing">
+            <defs>
+              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#DDF1F5"/><stop offset="1" stop-color="#BFE4EA"/>
+              </linearGradient>
+              <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1E5FA8"/><stop offset=".5" stop-color="#154A85"/><stop offset="1" stop-color="#0E3A6B"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#skyA)"/>
+            <rect y="330" width="640" height="90" fill="#9FB6BE"/>
+            <g>
+              <rect x="90" y="180" width="460" height="110" rx="14" fill="url(#paint)"/>
+              <path d="M150 180 L200 110 L400 110 L440 180 Z" fill="#134276"/>
+              <rect x="215" y="122" width="80" height="58" rx="6" fill="#CDEBF2"/>
+              <rect x="310" y="122" width="75" height="58" rx="6" fill="#CDEBF2"/>
+              <rect x="90" y="255" width="460" height="35" fill="#0C3159"/>
+              <!-- gloss highlights -->
+              <path d="M100 195 h440" stroke="#8FC6EE" stroke-width="5" opacity=".85" stroke-linecap="round"/>
+              <path d="M220 130 l60 -14" stroke="#FFFFFF" stroke-width="4" opacity=".9" stroke-linecap="round"/>
+              <path d="M120 210 q40 26 120 30" stroke="#FFFFFF" stroke-width="3" opacity=".5" fill="none"/>
+              <!-- sparkle -->
+              <g fill="#FFFFFF">
+                <path d="M520 150 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z"/>
+                <path d="M140 150 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" opacity=".85"/>
+              </g>
+              <circle cx="185" cy="300" r="44" fill="#10181D"/><circle cx="185" cy="300" r="20" fill="#D8E4EA"/>
+              <circle cx="455" cy="300" r="44" fill="#10181D"/><circle cx="455" cy="300" r="20" fill="#D8E4EA"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tag before">Before</div>
+        <div class="tag after">After</div>
+        <div class="handle" id="handle"><div class="knob">⇄</div></div>
+      </div>
+      <p class="ba-caption">Drag the slider — this is what a Saltline full detail does.</p>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Fully insured</div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>We come to you</div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Satisfaction guaranteed</div>
+    <div class="trust-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Own water &amp; power</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">Straight prices. No upsell games.</h2>
+      <p>Every package includes hand washing — no brushes, no swirl marks. Prices shown for trucks &amp; SUVs; cars run about 15% less.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Exterior Refresh</h3>
+        <div class="price">$120 <small>/ ~1.5 hrs</small></div>
+        <ul>
+          <li>Two-bucket hand wash</li>
+          <li>Wheels, tires &amp; wells degreased</li>
+          <li>Bug &amp; tar removal</li>
+          <li>Spray wax protection</li>
+          <li>Streak-free glass, inside &amp; out</li>
+        </ul>
+        <a class="btn ghost" href="#book">Book this</a>
+      </div>
+      <div class="card featured">
+        <h3>The Full Detail</h3>
+        <div class="price">$220 <small>/ ~3.5 hrs</small></div>
+        <ul>
+          <li>Everything in Exterior Refresh</li>
+          <li>Full interior vacuum &amp; shampoo</li>
+          <li>Leather &amp; trim conditioned</li>
+          <li>Clay bar decontamination</li>
+          <li>6-month sealant vs. salt air</li>
+        </ul>
+        <a class="btn" href="#book">Book this</a>
+      </div>
+      <div class="card">
+        <h3>Interior Deep Clean</h3>
+        <div class="price">$140 <small>/ ~2 hrs</small></div>
+        <ul>
+          <li>Full vacuum, seats out of the way</li>
+          <li>Carpet &amp; upholstery extraction</li>
+          <li>Sand, salt &amp; pet hair removal</li>
+          <li>Dash, vents &amp; console detailed</li>
+          <li>Odor treatment included</li>
+        </ul>
+        <a class="btn ghost" href="#book">Book this</a>
+      </div>
+    </div>
+    <div class="addons">
+      <strong>Pressure washing</strong>
+      <span>Driveway &amp; walkway — from $150</span>
+      <span>House soft wash — from $300</span>
+      <span>Deck or dock — from $175</span>
+      <span>Boat on trailer — from $160</span>
+    </div>
+  </div>
+</section>
+
+<section class="salt" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">Living at the beach is hard on everything you own</h2>
+      <p>Salt spray, sand, and humidity work on your vehicle every single day. Protection isn't cosmetic here — it's maintenance.</p>
+    </div>
+    <div class="salt-grid">
+      <div class="salt-card">
+        <h3>Salt corrodes</h3>
+        <p>Salt air settles on paint and creeps into seams, wheel wells, and undercarriages. Left alone, it turns into etching, oxidation, and rust — especially on trucks that see the boat ramp.</p>
+      </div>
+      <div class="salt-card">
+        <h3>Sand scratches</h3>
+        <p>Beach sand in carpets acts like sandpaper on fibers, and sand on paint turns an automatic car wash into a swirl-mark machine. We hand wash and extract, so nothing grinds.</p>
+      </div>
+      <div class="salt-card">
+        <h3>Sealant defends</h3>
+        <p>Every Full Detail ends with a six-month polymer sealant that makes salt and grime rinse off instead of sticking. Your truck stays cleaner longer between washes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">Neighbors talk</h2>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"My F-150 sat at the oceanfront for two years and looked it. After the full detail it honestly looks better than the day I bought it. He came right to my driveway off Great Neck."</p>
+        <footer>Mike R. — Great Neck</footer>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Two kids, one dog, endless beach sand. The interior deep clean got ALL of it. Booked by text in about two minutes, and he showed up exactly when he said he would."</p>
+        <footer>Danielle T. — Red Mill</footer>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Had the driveway and the boat done the same afternoon. Fair prices, brought his own water, cleaned up after. Already scheduled him for the fall."</p>
+        <footer>Carl B. — Sandbridge</footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 class="display">Get a quote in one text</h2>
+        <p>Send a photo of your vehicle and your zip code. You'll get a price and the next open slot — usually within the hour, no phone tag required.</p>
+        <p style="margin-top:22px"><a class="btn" href="sms:+17575550123">Text (757) 555-0123</a></p>
+      </div>
+      <div class="cta-box">
+        <strong>Service area</strong>
+        Virginia Beach · Chesapeake · Norfolk<br><br>
+        <strong>Hours</strong>
+        Mon–Sat, 8am–6pm<br><br>
+        <strong>Payment</strong>
+        Cash, Venmo, Zelle, all major cards
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div>© 2026 Saltline Mobile Detailing · Virginia Beach, VA</div>
+    <div>Licensed &amp; insured · (757) 555-0123</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const ba = document.getElementById('ba');
+    const after = document.getElementById('afterLayer');
+    const handle = document.getElementById('handle');
+    let dragging = false;
+
+    function setPos(clientX){
+      const rect = ba.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(2, Math.min(98, pct));
+      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+      handle.style.left = pct + '%';
+    }
+    ba.addEventListener('pointerdown', e => { dragging = true; setPos(e.clientX); ba.setPointerCapture(e.pointerId); });
+    ba.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+    ba.addEventListener('pointerup', () => dragging = false);
+    ba.addEventListener('pointercancel', () => dragging = false);
+
+    // gentle intro nudge so visitors notice it's draggable
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      let t = 0;
+      const iv = setInterval(() => {
+        t += 1;
+        const pct = 50 + Math.sin(t/6) * 6;
+        after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+        handle.style.left = pct + '%';
+        if (t > 36 || dragging) clearInterval(iv);
+      }, 40);
+    }
+  })();
+</script>
+</body>
+</html>

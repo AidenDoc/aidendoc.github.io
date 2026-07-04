@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Business Profile — Before &amp; After (Mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14232E; --paper:#F2F4F6; --steel:#5B6873;
+    --accent:#FF6B2C; --bad:#C93B3B; --good:#1E8E5A; --line:#E2E7EA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Barlow',sans-serif;background:var(--paper);color:var(--ink);padding:36px 16px;line-height:1.5}
+  .display{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 72;font-weight:850;text-transform:uppercase;line-height:.95}
+  .page{max-width:1060px;margin:0 auto}
+  .page-head{text-align:center;margin-bottom:34px}
+  .page-head h1{font-size:clamp(1.8rem,4vw,2.7rem)}
+  .page-head p{color:var(--steel);margin-top:10px;font-size:1.02rem}
+  .disclaimer{display:inline-block;margin-top:12px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--steel);border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:20px}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .col-label{font-family:'Archivo',sans-serif;font-weight:850;text-transform:uppercase;font-size:1rem;letter-spacing:.05em;padding:9px 16px;border-radius:9px;display:inline-block;margin-bottom:12px}
+  .col-label.before{background:var(--bad);color:#fff}
+  .col-label.after{background:var(--good);color:#fff}
+
+  /* Google-style profile card */
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 26px rgba(20,35,46,.08);font-size:.93rem}
+  .gphoto{height:130px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#8B979E}
+  .gphoto.empty{background:repeating-linear-gradient(45deg,#EDEFF1,#EDEFF1 12px,#E4E7E9 12px,#E4E7E9 24px)}
+  .gphoto.full{background:linear-gradient(120deg,#154A85 0%,#1E5FA8 45%,#2FB4C4 100%);color:#fff;position:relative}
+  .gphoto.full .count{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:6px;font-size:.78rem}
+  .gbody{padding:16px 18px}
+  .gname{font-size:1.2rem;font-weight:700}
+  .grating{display:flex;align-items:center;gap:7px;margin:6px 0}
+  .stars{color:#F4B400;letter-spacing:1px}
+  .grating span{color:var(--steel);font-size:.86rem}
+  .gmeta{color:var(--steel);font-size:.88rem}
+  .gmeta .warn{color:var(--bad);font-weight:600}
+  .gmeta .ok{color:var(--good);font-weight:600}
+  .gsection{border-top:1px solid var(--line);padding:13px 18px}
+  .gsection h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--steel);margin-bottom:8px;font-weight:700}
+  .chiprow{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:#EFF3F5;border-radius:16px;padding:4px 12px;font-size:.82rem;font-weight:500}
+  .muted-empty{color:#A6B0B6;font-style:italic;font-size:.88rem}
+
+  .greview{padding:11px 0;border-top:1px dashed var(--line)}
+  .greview:first-of-type{border-top:none;padding-top:0}
+  .rname{font-weight:600;font-size:.88rem}
+  .rtext{font-size:.88rem;margin-top:3px}
+  .rreply{margin-top:8px;margin-left:12px;padding:8px 12px;background:#F2F7F4;border-left:3px solid var(--good);border-radius:0 8px 8px 0;font-size:.84rem}
+  .rreply strong{font-size:.78rem;color:var(--good);display:block;margin-bottom:2px}
+  .no-reply{margin-top:6px;margin-left:12px;font-size:.8rem;color:var(--bad);font-weight:600}
+
+  .gpost{background:#F7F9FA;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:.86rem}
+  .gpost .ptag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+
+  /* callout flags */
+  .flag{display:flex;gap:8px;align-items:baseline;font-size:.85rem;font-weight:600;margin-top:8px}
+  .flag.bad{color:var(--bad)}
+  .flag.good{color:var(--good)}
+  .flag::before{content:"●";font-size:.7rem}
+
+  .results{margin-top:36px;background:var(--ink);color:#fff;border-radius:14px;padding:30px 30px}
+  .results h2{font-size:1.5rem;margin-bottom:16px}
+  .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .stat{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:16px}
+  .stat .big{font-family:'Archivo',sans-serif;font-weight:850;font-size:1.9rem;color:var(--accent)}
+  .stat p{color:#C4CFD6;font-size:.88rem;margin-top:4px}
+  .results .src{margin-top:14px;font-size:.75rem;color:#8FA0AA}
+
+  .pitch{margin-top:26px;text-align:center;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:26px}
+  .pitch h2{font-size:1.4rem}
+  .pitch p{color:var(--steel);margin-top:8px;max-width:60ch;margin-left:auto;margin-right:auto}
+  .pitch .price{font-family:'Archivo',sans-serif;font-weight:850;font-size:2rem;color:var(--accent);margin-top:12px}
+
+  @media (max-width:820px){
+    .compare{grid-template-columns:1fr}
+    .results-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <h1 class="display">Your Google listing is your storefront</h1>
+    <p>When someone searches "mobile detailing near me," this is what decides whether they text you or the next guy.</p>
+    <span class="disclaimer">Sample mockup — illustration, not an actual Google page</span>
+  </div>
+
+  <div class="compare">
+    <!-- BEFORE -->
+    <div>
+      <span class="col-label before">Before — the typical listing</span>
+      <div class="gcard">
+        <div class="gphoto empty">No photos uploaded</div>
+        <div class="gbody">
+          <div class="gname">C&amp;J Mobile Detailing</div>
+          <div class="grating"><span class="stars">★★★★☆</span><span>4.0 (3 reviews)</span></div>
+          <div class="gmeta">
+            Car detailing service · Virginia Beach, VA<br>
+            <span class="warn">Hours not listed</span> · <span class="warn">Website missing</span>
+          </div>
+        </div>
+        <div class="gsection">
+          <h4>Description</h4>
+          <p class="muted-empty">No description added by the business.</p>
+        </div>
+        <div class="gsection">
+          <h4>Services</h4>
+          <p class="muted-empty">No services listed.</p>
+        </div>
+        <div class="gsection">
+          <h4>Reviews</h4>
+          <div class="greview">
+            <div class="rname">Jason M. · ★★★★★</div>
+            <div class="rtext">"Did a great job on my Tahoe, would use again."</div>
+            <div class="no-reply">No response from owner — 8 months</div>
+          </div>
+          <div class="greview">
+            <div class="rname">Renee W. · ★★☆☆☆</div>
+            <div class="rtext">"Tried to call twice, never heard back."</div>
+            <div class="no-reply">No response from owner — 5 months</div>
+          </div>
+        </div>
+        <div class="gsection">
+          <h4>Updates</h4>
+          <p class="muted-empty">Last post: never.</p>
+        </div>
+      </div>
+      <div class="flag bad">No photos = looks out of business</div>
+      <div class="flag bad">Missing hours = Google ranks you lower</div>
+      <div class="flag bad">Unanswered bad review = it gets the last word</div>
+    </div>
+
+    <!-- AFTER -->
+    <div>
+      <span class="col-label after">After — the optimized listing</span>
+      <div class="gcard">
+        <div class="gphoto full">Real photos of your work<span class="count">32 photos</span></div>
+        <div class="gbody">
+          <div class="gname">C&amp;J Mobile Detailing</div>
+          <div class="grating"><span class="stars">★★★★★</span><span>4.8 (17 reviews)</span></div>
+          <div class="gmeta">
+            Car detailing service · Virginia Beach, VA<br>
+            <span class="ok">Open · Mon–Sat 8am–6pm</span> · <span class="ok">Booking link active</span>
+          </div>
+        </div>
+        <div class="gsection">
+          <h4>Description</h4>
+          <p style="font-size:.88rem">Mobile detailing that comes to your driveway in Virginia Beach, Chesapeake &amp; Norfolk. Hand wash, interior deep cleans, and 6-month salt-air sealant. Text a photo of your vehicle for a same-day quote.</p>
+        </div>
+        <div class="gsection">
+          <h4>Services</h4>
+          <div class="chiprow">
+            <span class="chip">Full detail — $220</span>
+            <span class="chip">Interior deep clean — $140</span>
+            <span class="chip">Exterior refresh — $120</span>
+            <span class="chip">Boat detailing</span>
+            <span class="chip">Pressure washing</span>
+          </div>
+        </div>
+        <div class="gsection">
+          <h4>Reviews</h4>
+          <div class="greview">
+            <div class="rname">Jason M. · ★★★★★</div>
+            <div class="rtext">"Did a great job on my Tahoe, would use again."</div>
+            <div class="rreply"><strong>Response from the owner</strong>Thanks Jason — the Tahoe was a fun one. See you in the spring for the sealant refresh!</div>
+          </div>
+          <div class="greview">
+            <div class="rname">Renee W. · ★★☆☆☆</div>
+            <div class="rtext">"Tried to call twice, never heard back."</div>
+            <div class="rreply"><strong>Response from the owner</strong>Renee, that's on us — we missed calls during a busy stretch and have since added text booking so it can't happen again. We'd love a chance to make it right.</div>
+          </div>
+        </div>
+        <div class="gsection">
+          <h4>Updates</h4>
+          <div class="gpost">
+            <span class="ptag">Offer · this week</span><br>
+            $20 off any Full Detail booked before Sunday — text a photo of your ride for an instant quote.
+          </div>
+        </div>
+      </div>
+      <div class="flag good">Photos of real work build instant trust</div>
+      <div class="flag good">Complete info = higher ranking in map results</div>
+      <div class="flag good">Every review answered — including the bad one, professionally</div>
+    </div>
+  </div>
+
+  <div class="results">
+    <h2 class="display">Why this matters</h2>
+    <div class="results-grid">
+      <div class="stat">
+        <div class="big">Top 3</div>
+        <p>Most customers only ever contact businesses in the top 3 map results. Complete profiles rank higher.</p>
+      </div>
+      <div class="stat">
+        <div class="big">Photos win</div>
+        <p>Listings with real photos get significantly more calls and direction requests than empty ones.</p>
+      </div>
+      <div class="stat">
+        <div class="big">1 job</div>
+        <p>One extra full detail per month pays for this fix several times over. Everything after that is profit.</p>
+      </div>
+    </div>
+    <div class="src">Figures illustrative — shown to explain how Google map ranking works.</div>
+  </div>
+
+  <div class="pitch">
+    <h2 class="display">The fix</h2>
+    <p>I audit your listing, correct every missing field, write your description and service menu, upload and organize your photos, respond to every existing review, and set up a simple system so new reviews get answered going forward.</p>
+    <div class="price">$200 flat · done in 48 hours</div>
+  </div>
+</div>
+</body>
+</html>

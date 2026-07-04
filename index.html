@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiden Dougherty — Get Found. Get Booked.</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14232E; --paper:#FAFBFC; --steel:#5B6873;
+    --accent:#FF6B2C; --accent-dark:#E5561B; --line:#E3E8EB; --good:#1E8E5A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Barlow',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;padding:34px 16px}
+  .display{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 72;font-weight:850;text-transform:uppercase;line-height:.95}
+  .sheet{max-width:820px;margin:0 auto}
+
+  .head{margin-bottom:30px}
+  .head .eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .head h1{font-size:clamp(2rem,5vw,3rem);margin-top:8px}
+  .head p{margin-top:14px;color:var(--steel);font-size:1.08rem;max-width:56ch}
+
+  .contact-bar{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .contact-bar a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:9px;font-size:.98rem}
+  .contact-bar a.primary{background:var(--accent);color:#fff}
+  .contact-bar a.primary:hover{background:var(--accent-dark)}
+  .contact-bar a.secondary{border:2px solid var(--ink);color:var(--ink)}
+  .contact-bar a.secondary:hover{background:var(--ink);color:#fff}
+
+  .how{margin:34px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .how-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .how-step h4{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.9rem;color:var(--accent)}
+  .how-step p{font-size:.92rem;color:var(--steel);margin-top:6px}
+
+  h2.sec{font-size:1.5rem;margin:36px 0 16px}
+  .packages{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pkg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+  .pkg.lead{border:2px solid var(--accent);position:relative}
+  .pkg.lead::before{content:"Start here";position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+  .pkg h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 74;font-weight:800;text-transform:uppercase;font-size:1.1rem}
+  .pkg .price{font-family:'Archivo',sans-serif;font-weight:850;font-size:1.9rem;margin:8px 0 2px}
+  .pkg .price small{font-size:.85rem;font-weight:600;color:var(--steel)}
+  .pkg ul{list-style:none;margin:14px 0 6px;flex:1}
+  .pkg li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:.93rem;display:flex;gap:9px;align-items:baseline}
+  .pkg li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;position:relative;top:-1px}
+  .pkg .why{margin-top:12px;font-size:.88rem;color:var(--good);font-weight:600}
+
+  .retainer{margin-top:16px;background:var(--ink);color:#fff;border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  .retainer h3{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.1rem;color:var(--accent)}
+  .retainer p{color:#C4CFD6;font-size:.94rem;margin-top:6px;max-width:52ch}
+  .retainer .price{font-family:'Archivo',sans-serif;font-weight:850;font-size:1.9rem;white-space:nowrap}
+  .retainer .price small{font-size:.85rem;font-weight:600;color:#8FA0AA}
+
+  .guarantee{margin-top:34px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--good);border-radius:12px;padding:20px 24px}
+  .guarantee h3{font-size:1.05rem;font-weight:700}
+  .guarantee p{color:var(--steel);font-size:.95rem;margin-top:6px}
+
+  .footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--steel);font-size:.92rem}
+  .footer strong{color:var(--ink)}
+
+  @media (max-width:700px){
+    .how,.packages{grid-template-columns:1fr}
+    .retainer{grid-template-columns:1fr}
+  }
+  @media print{
+    body{padding:0;background:#fff}
+    .contact-bar a{border:1px solid var(--ink);color:var(--ink);background:#fff !important}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="head">
+    <span class="eyebrow">Local web &amp; Google listing help · Virginia Beach</span>
+    <h1 class="display">Get found. Get booked.</h1>
+    <p>I help detailers, pressure washers, and other local operators show up first when someone searches for what you do — and turn that search into a text to your phone. No agencies, no contracts, no monthly bill you forgot about. Fixed prices, fast turnaround, done by a local.</p>
+    <div class="contact-bar">
+      <a class="primary" href="sms:+17573775443">Text Aiden — (757) 377-5443</a>
+      <a class="secondary" href="mailto:aidendoc9@gmail.com">aidendoc9@gmail.com</a>
+    </div>
+    <div class="contact-bar" style="margin-top:10px">
+      <a class="secondary" href="demo.html">See a sample website →</a>
+      <a class="secondary" href="audit.html">See a listing before &amp; after →</a>
+    </div>
+  </div>
+
+  <div class="how">
+    <div class="how-step">
+      <h4>1 · Free look</h4>
+      <p>I audit your Google listing and website (if you have one) and text you exactly what's costing you customers. Free, no strings.</p>
+    </div>
+    <div class="how-step">
+      <h4>2 · Flat price</h4>
+      <p>You pick a package below. The price is the price — no hourly billing, no surprise invoices.</p>
+    </div>
+    <div class="how-step">
+      <h4>3 · Done fast</h4>
+      <p>Most work is delivered inside a week. You approve everything before it goes live.</p>
+    </div>
+  </div>
+
+  <h2 class="sec display">Packages</h2>
+  <div class="packages">
+    <div class="pkg lead">
+      <h3>Google Listing Fix</h3>
+      <div class="price">$200 <small>flat · 48 hours</small></div>
+      <ul>
+        <li>Full audit of your current listing</li>
+        <li>Hours, services &amp; contact info corrected</li>
+        <li>Description &amp; service menu written for you</li>
+        <li>Your work photos uploaded &amp; organized</li>
+        <li>Every existing review answered professionally</li>
+      </ul>
+      <div class="why">Pays for itself with one extra job.</div>
+    </div>
+    <div class="pkg">
+      <h3>One-Page Website</h3>
+      <div class="price">$450 <small>flat · 1 week</small></div>
+      <ul>
+        <li>Clean, fast site built around your work</li>
+        <li>Before/after photo slider of your jobs</li>
+        <li>Your real prices &amp; packages laid out</li>
+        <li>Text-to-book button front and center</li>
+        <li>Looks right on every phone</li>
+      </ul>
+      <div class="why">Your listing gets them looking — this gets them booking.</div>
+    </div>
+  </div>
+
+  <div class="retainer">
+    <div>
+      <h3>Keep It Running</h3>
+      <p>Every month: new reviews answered within a day, fresh photos posted, a weekly Google update, and your info kept accurate. You do the work — I keep the internet knowing about it.</p>
+    </div>
+    <div class="price">$150<small>/mo · cancel anytime</small></div>
+  </div>
+
+  <div class="guarantee">
+    <h3>Simple guarantee</h3>
+    <p>If you're not happy with the work when I show it to you, you don't pay. You approve everything before it goes live, and you own all of it — the site, the photos, the accounts. Nothing is held hostage.</p>
+  </div>
+
+  <div class="footer">
+    <div><strong>Aiden Dougherty</strong> · Virginia Beach, VA</div>
+    <div>Text: <strong>(757) 377-5443</strong> · aidendoc9@gmail.com</div>
+  </div>
+
+</div>
+</body>
+</html>
